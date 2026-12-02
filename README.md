@@ -1,7 +1,7 @@
 # wledclean
 WLED Preset file cleaner to makes human readable/editable to fix instabilities in WLED
 
-@ Purpose
+# Purpose
 WLED, https://kno.wled.ge/, can destabilize over time as the number of prefixes grow.
 This script is used on the prefix.json file (from Save-Prefixes) to:
 
