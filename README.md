@@ -14,4 +14,6 @@ This not only brought back stability, but it reduced the CPU overhead of the uni
 
 Most importantly the file can then be easily edited, by human beings.
 
+You run it "./wledclean presets.json" and it outputs "presets_clean.json"
+
 Enjoy
