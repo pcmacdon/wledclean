@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+import sys, os, json
+
+if len(sys.argv) < 2:
+    print("Usage: wledclean <presets_file.json>")
+    sys.exit(1)
+
+infile = sys.argv.pop(1)
+base, ext = os.path.splitext(infile)
+outfile = f"{base}_clean{ext or '.json'}"
+
+BOOT_PRESET = "2"
+
+DEFAULTS = {
+    "grp": 1, "spc": 0, "of": 0,
+    "frz": False, "bri": 255, "cct": 127, "set": 0,
+    "c1": 128, "c2": 128, "c3": 16,
+    "rev": False, "mi": False, "rY": False, "mY": False,
+    "o1": False, "o2": False, "o3": False, "si": 0, "m12": 0
+}
+
+with open(infile, "r", encoding="utf-8") as f:
+    data = json.load(f)
+
+for pid, v in data.items():
+    if isinstance(v, dict) and "seg" in v:
+        cleaned_segs = []
+        for s in v["seg"]:
+            if s == {"stop": 0}:
+                continue
+            if pid != BOOT_PRESET and s.get("id") == 1:
+                continue
+            cleaned_segs.append({k: val for k, val in s.items() if DEFAULTS.get(k) != val})
+        v["seg"] = cleaned_segs
+
+sep = (",", ":")
+lines = [f"  {json.dumps(k)}: {json.dumps(v, separators=sep)}" for k, v in data.items()]
+
+with open(outfile, "w", encoding="utf-8") as f:
+    f.write("{\n" + ",\n".join(lines) + "\n}\n")
+
+print(f"Saved {outfile} ({os.path.getsize(outfile) / 1024:.1f} KB)")
