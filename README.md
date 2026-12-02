@@ -3,10 +3,12 @@ WLED Preset file cleaner to makes human readable/editable to fix instabilities i
 
 # Purpose
 WLED, https://kno.wled.ge/, can destabilize over time as the number of prefixes grow.
-This script is used on the prefix.json file (from Save-Prefixes) to:
+Thats because repeated editing tends to introduce increasing bloat.
 
- - Reduce it's size
- - Change it to a one-prefix-per-line form
+This script is used to:
+
+ - Reduce size
+ - Change to a one-prefix-per-line form
  - Eliminate redundant sequences
 
 In my case, it reduced the prefix.json from 100K down to 9K.
